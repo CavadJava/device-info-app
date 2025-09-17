@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Design</title>
+    <link crossorigin="" href="https://fonts.gstatic.com/" rel="preconnect"/>
+    <link as="style" href="https://fonts.googleapis.com/css2?display=swap&amp;family=Inter:wght@400;500;700&amp;family=Noto+Sans:wght@400;500;700" onload="this.rel='stylesheet'" rel="preload"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <style type="text/tailwindcss">
+        :root {
+            --primary-color: #137fec;
+        }
+        body {
+            font-family: 'Inter', 'Noto Sans', sans-serif;
+        }
+    </style>
+    <style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+<div class="relative flex h-auto min-h-screen w-full flex-col justify-between group/design-root overflow-x-hidden">
+    <div class="flex flex-col h-full">
+        <header class="flex items-center p-4">
+            <button class="backBtn text-gray-800">
+<span class="material-symbols-outlined text-3xl">
+            arrow_back_ios_new
+          </span>
+            </button>
+            <h1 class="text-xl font-bold text-gray-900 flex-1 text-center">Location</h1>
+            <div class="w-8"></div>
+        </header>
+        <main class="flex-grow flex flex-col items-center justify-center px-4 text-center">
+            <div class="w-full max-w-sm">
+                <div class="bg-white rounded-2xl shadow-lg p-8 mb-8">
+                    <div class="w-20 h-20 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-6">
+<span class="material-symbols-outlined text-4xl text-[var(--primary-color)]">
+                    location_on
+                </span>
+                    </div>
+                    <p class="text-gray-600 mb-6">Tap the button below to get your current location.</p>
+                    <button class="my-location w-full flex items-center justify-center rounded-full h-12 px-6 bg-[var(--primary-color)] text-white text-lg font-semibold transition-all duration-300 ease-in-out hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+                        <span class="truncate">Get My Location</span>
+                    </button>
+                </div>
+                <div class="bg-white rounded-2xl shadow-lg p-6 space-y-4" id="location-display">
+                    <div>
+                        <p class="text-sm text-gray-500">Latitude</p>
+                        <p class="latitude text-lg font-semibold text-gray-800" id="latitude">37.7749° N</p>
+                    </div>
+                    <div class="border-t border-gray-100"></div>
+                    <div>
+                        <p class="text-sm text-gray-500">Longitude</p>
+                        <p class="longitude text-lg font-semibold text-gray-800" id="longitude">122.4194° W</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <footer class="sticky bottom-0 bg-white border-t border-gray-200">
+        <nav class="flex justify-around items-center h-20">
+            <a class="flex flex-col items-center justify-center gap-1 text-gray-500" href="../index.html">
+                <span class="material-symbols-outlined text-3xl">home</span>
+            </a>
+            <a class="flex flex-col items-center justify-center gap-1 text-[var(--primary-color)]" href="location.html">
+                <div class="w-16 h-16 bg-[var(--primary-color)] rounded-full flex items-center justify-center -mt-8 shadow-lg">
+                    <span class="material-symbols-outlined text-4xl text-white">location_on</span>
+                </div>
+                <span class="text-xs mt-1">Location</span>
+            </a>
+        </nav>
+        <div class="h-3 bg-white"></div>
+    </footer>
+</div>
+<script>
+
+    document.querySelector(".backBtn").addEventListener("click",function(){
+        let _back = history;
+        if(_back==null || _back =='undefined'){
+            window.location.href=history.back();
+        }else{
+            window.location.href="../index.html";
+        }
+    })
+    document.querySelector(".my-location").addEventListener("click",function(){
+        let geolocation = navigator.geolocation;
+        console.log(geolocation);
+        if(geolocation!=null){
+            geolocation.getCurrentPosition(position => {
+                document.querySelector(".latitude").innerHTML = position.coords.latitude;
+                document.querySelector(".longitude").innerHTML = position.coords.longitude;
+                ipLookUp();
+            });
+        }
+    });
+</script>
+
+</body></html>

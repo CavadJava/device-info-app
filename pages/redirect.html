@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+    <meta charset="utf-8"/>
+    <link crossorigin="" href="https://fonts.gstatic.com/" rel="preconnect"/>
+    <link as="style" href="https://fonts.googleapis.com/css2?display=swap&amp;family=Inter%3Awght%40400%3B500%3B700%3B900&amp;family=Noto+Sans%3Awght%40400%3B500%3B700%3B900" onload="this.rel='stylesheet'" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+    <title>Design</title>
+    <link href="data:image/x-icon;base64," rel="icon" type="image/x-icon"/>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <style type="text/tailwindcss">
+        :root {
+            --primary-color: #137fec;
+        }
+        .battery-level {
+            --percentage: 75%;
+            width: var(--percentage);
+        }
+    </style>
+    <style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+<div class="flex flex-col h-screen">
+    <header class="flex items-center justify-between p-4 border-b border-gray-200">
+        <button class="backBtn text-gray-800" onclick="history.back()">
+            <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M15 19l-7-7 7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+            </svg>
+        </button>
+        <h1 class="text-lg font-semibold text-gray-800">Redirect</h1>
+        <div class="w-6"></div>
+    </header>
+    <main class="flex-grow flex items-center justify-center">
+        <div class="text-center px-4">
+            <button class="btnRedirect w-full max-w-xs bg-[var(--primary-color)] text-white font-semibold py-4 px-6 rounded-lg shadow-md hover:bg-opacity-90 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[var(--primary-color)] transition-all duration-200 ease-in-out transform hover:scale-105">
+                Go to Google
+            </button>
+        </div>
+    </main>
+    <footer class="w-full">
+        <div class="flex border-t border-gray-200 bg-gray-50 px-4 pt-2 pb-6">
+            <a class="flex flex-1 flex-col items-center justify-end gap-1 text-[var(--primary-color)]" href="battery.html">
+                <span class="material-symbols-outlined text-3xl"> battery_charging_full </span>
+                <p class="text-xs font-medium">Battery</p>
+            </a>
+            <a class="flex flex-1 flex-col items-center justify-end gap-1 text-gray-500" href="location.html">
+                <span class="material-symbols-outlined text-3xl"> location_on </span>
+                <p class="text-xs font-medium">Location</p>
+            </a>
+            <a class="flex flex-1 flex-col items-center justify-end gap-1 text-gray-500" href="redirect.html">
+                <span class="material-symbols-outlined text-3xl"> refresh </span>
+                <p class="text-xs font-medium">Redirect</p>
+            </a>
+        </div>
+    </footer>
+    <script>
+        document.querySelector(".backBtn").addEventListener("click",function(){
+            let _back = history;
+            if(_back==null || _back =='undefined'){
+                window.location.href=history.back();
+            }else{
+                window.location.href="../index.html";
+            }
+        })
+
+        document.querySelector(".btnRedirect").addEventListener("click",function(){
+            window.location.href="https://www.google.com";
+        })
+
+    </script>
+</div>
+
+</body></html>
